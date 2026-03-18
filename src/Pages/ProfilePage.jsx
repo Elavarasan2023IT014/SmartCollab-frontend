@@ -23,7 +23,7 @@ const ProfilePage = () => {
 
     const fetchUser = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/auth/me", {
+        const res = await axios.get("https://smartcollab-backend.onrender.com/api/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUser(res.data.user);
@@ -59,7 +59,7 @@ const ProfilePage = () => {
 
     try {
       const res = await axios.put(
-        `http://localhost:5000/api/auth/${user.id}/avatar`,
+        `https://smartcollab-backend.onrender.com/api/auth/${user.id}/avatar`,
         formData,
         {
           headers: {

@@ -25,7 +25,7 @@ const CreateTaskModal = ({ isOpen, onClose, projectId, onTaskCreated, isAdmin })
           const token = localStorage.getItem('authToken');
           if (!token) return;
 
-          const res = await axios.get(`http://localhost:5000/api/projects/${projectId}`, {
+          const res = await axios.get(`https://smartcollab-backend.onrender.com/api/projects/${projectId}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
 
@@ -66,7 +66,7 @@ const CreateTaskModal = ({ isOpen, onClose, projectId, onTaskCreated, isAdmin })
 
       // Step 1: Create the task (unassigned first)
       const createResponse = await axios.post(
-        `http://localhost:5000/api/tasks/${projectId}`,
+        `https://smartcollab-backend.onrender.com/api/tasks/${projectId}`,
         {
           title: formData.title.trim(),
           description: formData.description || null,
@@ -87,7 +87,7 @@ const CreateTaskModal = ({ isOpen, onClose, projectId, onTaskCreated, isAdmin })
       // Step 2: If assignee selected, assign the task using the dedicated endpoint
       if (formData.assignedToEmail) {
         await axios.patch(
-          `http://localhost:5000/api/tasks/${projectId}/${newTaskId}/assign`,
+          `https://smartcollab-backend.onrender.com/api/tasks/${projectId}/${newTaskId}/assign`,
           { assignedToEmail: formData.assignedToEmail },
           { headers: { Authorization: `Bearer ${token}` } }
         );

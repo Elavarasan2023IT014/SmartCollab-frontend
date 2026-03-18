@@ -44,7 +44,7 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/register', {
+      const response = await axios.post('https://smartcollab-backend.onrender.com/api/auth/register', {
         name: formData.fullName.trim(),
         email: formData.email.trim(),
         password: formData.password,

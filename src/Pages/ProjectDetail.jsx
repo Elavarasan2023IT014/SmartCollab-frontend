@@ -29,7 +29,7 @@ const ProjectDetail = () => {
           return;
         }
 
-        const response = await axios.get(`http://localhost:5000/api/projects/${projectId}`, {
+        const response = await axios.get(`https://smartcollab-backend.onrender.com/api/projects/${projectId}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 

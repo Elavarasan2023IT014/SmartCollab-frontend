@@ -26,7 +26,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/login', {
+      const response = await axios.post('https://smartcollab-backend.onrender.com/api/auth/login', {
         email: email.trim(),
         password,
       });
@@ -45,7 +45,7 @@ export default function LoginPage() {
       if (pendingToken) {
         try {
           await axios.post(
-            `http://localhost:5000/api/projects/invite/accept/${pendingToken}`,
+            `https://smartcollab-backend.onrender.com/api/projects/invite/accept/${pendingToken}`,
             {},
             {
               headers: { Authorization: `Bearer ${token}` },

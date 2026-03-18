@@ -31,7 +31,7 @@ const CreateProjectModal = ({ isOpen, onClose, onProjectCreated }) => {
       }
 
       const response = await axios.post(
-        'http://localhost:5000/api/projects/create', // Adjust if your route is different, e.g., /api/projects/create
+        'https://smartcollab-backend.onrender.com/api/projects/create', // Adjust if your route is different, e.g., /api/projects/create
         {
           name: formData.name.trim(),
           description: formData.description.trim() || null,

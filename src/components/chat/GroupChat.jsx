@@ -39,7 +39,7 @@ const GroupChat = ({ projectId }) => {
       try {
         setLoading(true);
         const token = localStorage.getItem('authToken');
-        const res = await axios.get(`http://localhost:5000/api/chat/${projectId}/messages`, {
+        const res = await axios.get(`https://smartcollab-backend.onrender.com/api/chat/${projectId}/messages`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setMessages(res.data.messages || []);
@@ -121,7 +121,7 @@ const GroupChat = ({ projectId }) => {
     try {
       const token = localStorage.getItem('authToken');
       const res = await axios.post(
-        `http://localhost:5000/api/chat/${projectId}/send`,
+        `https://smartcollab-backend.onrender.com/api/chat/${projectId}/send`,
         { message: trimmedMessage },
         { headers: { Authorization: `Bearer ${token}` } }
       );

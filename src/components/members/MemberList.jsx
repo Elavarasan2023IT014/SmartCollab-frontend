@@ -19,7 +19,7 @@ const MembersList = ({ projectId }) => {
       const token = localStorage.getItem('authToken');
       if (!token) return;
 
-      const response = await axios.get(`http://localhost:5000/api/projects/${projectId}`, {
+      const response = await axios.get(`https://smartcollab-backend.onrender.com/api/projects/${projectId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -55,7 +55,7 @@ const MembersList = ({ projectId }) => {
     try {
       const token = localStorage.getItem('authToken');
       await axios.post(
-        `http://localhost:5000/api/projects/${projectId}/invite`,
+        `https://smartcollab-backend.onrender.com/api/projects/${projectId}/invite`,
         { email: inviteEmail.trim(), role: inviteRole },
         { headers: { Authorization: `Bearer ${token}` } }
       );

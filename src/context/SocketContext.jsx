@@ -25,7 +25,7 @@ export const SocketProvider = ({ children }) => {
       return;
     }
 
-    const newSocket = io('http://localhost:5000', {
+    const newSocket = io('https://smartcollab-backend.onrender.com', {
       transports: ['websocket'],
       autoConnect: true,
     });

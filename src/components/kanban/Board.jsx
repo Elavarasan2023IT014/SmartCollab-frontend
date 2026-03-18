@@ -26,7 +26,7 @@ const Board = ({ projectId, isAdmin }) => {
         return;
       }
 
-      const response = await axios.get(`http://localhost:5000/api/tasks/${projectId}`, {
+      const response = await axios.get(`https://smartcollab-backend.onrender.com/api/tasks/${projectId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -197,7 +197,7 @@ const Board = ({ projectId, isAdmin }) => {
     try {
       const token = localStorage.getItem('authToken');
       await axios.patch(
-        `http://localhost:5000/api/tasks/${projectId}/${taskId}/status`,
+        `https://smartcollab-backend.onrender.com/api/tasks/${projectId}/${taskId}/status`,
         { listId: newListId, status: newStatus },
         { headers: { Authorization: `Bearer ${token}` } }
       );

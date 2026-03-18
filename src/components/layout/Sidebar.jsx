@@ -19,7 +19,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           return;
         }
 
-        const response = await axios.get('http://localhost:5000/api/projects', {
+        const response = await axios.get('https://smartcollab-backend.onrender.com/api/projects', {
           headers: { Authorization: `Bearer ${token}` },
         });
 

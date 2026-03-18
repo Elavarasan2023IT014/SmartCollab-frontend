@@ -39,7 +39,7 @@ const Dashboard = () => {
         return;
       }
 
-      const response = await axios.get('http://localhost:5000/api/projects', {
+      const response = await axios.get('https://smartcollab-backend.onrender.com/api/projects', {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -58,7 +58,7 @@ const Dashboard = () => {
     setLoadingTasks(true);
     try {
       const token = localStorage.getItem('authToken');
-      const response = await axios.get('http://localhost:5000/api/tasks/my/active-counts', {
+      const response = await axios.get('https://smartcollab-backend.onrender.com/api/tasks/my/active-counts', {
         headers: { Authorization: `Bearer ${token}` },
       });
       setActiveTasks(response.data.counts);
@@ -75,7 +75,7 @@ const Dashboard = () => {
     setLoadingCollaborators(true);
     try {
       const token = localStorage.getItem('authToken');
-      const response = await axios.get('http://localhost:5000/api/tasks/my/collaborators-count', {
+      const response = await axios.get('https://smartcollab-backend.onrender.com/api/tasks/my/collaborators-count', {
         headers: { Authorization: `Bearer ${token}` },
       });
       setCollaboratorsCount(response.data.collaboratorsCount);

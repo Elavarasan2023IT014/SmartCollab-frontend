@@ -28,7 +28,7 @@ export const useNotifications = () => {
     const fetchNotifications = async () => {
       try {
         const token = localStorage.getItem('authToken');
-        const res = await axios.get('http://localhost:5000/api/notifications', {
+        const res = await axios.get('https://smartcollab-backend.onrender.com/api/notifications', {
           headers: { Authorization: `Bearer ${token}` },
         });
         setNotifications(res.data.data || []);
@@ -77,7 +77,7 @@ export const useNotifications = () => {
     try {
       const token = localStorage.getItem('authToken');
       await axios.patch(
-        `http://localhost:5000/api/notifications/${notificationId}/read`,
+        `https://smartcollab-backend.onrender.com/api/notifications/${notificationId}/read`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -95,7 +95,7 @@ export const useNotifications = () => {
     try {
       const token = localStorage.getItem('authToken');
       await axios.patch(
-        'http://localhost:5000/api/notifications/read-all',
+        'https://smartcollab-backend.onrender.com/api/notifications/read-all',
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
